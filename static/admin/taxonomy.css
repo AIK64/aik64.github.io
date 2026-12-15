@@ -1,0 +1,90 @@
+.taxonomy {
+  position: relative;
+  border-radius: 0 6px 6px 6px;
+  color: var(--primary);
+}
+.taxonomy .taxonomy-input {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 58px;
+  gap: 6px;
+  padding: 10px 44px 10px 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: inherit;
+  cursor: text;
+}
+.taxonomy:focus-within .taxonomy-input { border-color: var(--secondary); }
+.taxonomy .taxonomy-input input[role="combobox"] {
+  min-width: 0;
+  flex: 1 1 10em;
+  padding: 4px 0;
+  font: inherit;
+  border: none;
+  outline: none !important;
+}
+.taxonomy button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--secondary);
+  border: none;
+  cursor: pointer;
+}
+.taxonomy button:hover { color: var(--primary); }
+.taxonomy-chip {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 10px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  color: var(--primary);
+  background: var(--entry);
+  border: 1px solid var(--tertiary);
+  border-radius: 6px;
+}
+.taxonomy-chip button { width: 28px; height: 28px; font-size: 18px; }
+.taxonomy-toggle {
+  position: absolute;
+  right: 4px;
+  top: calc(50% - 18px);
+  width: 36px;
+  height: 36px;
+}
+.taxonomy-toggle span {
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.taxonomy:has(.taxonomy-menu) .taxonomy-toggle span { transform: translateY(2px) rotate(225deg); }
+.taxonomy-menu {
+  position: absolute;
+  z-index: 20;
+  inset: calc(100% + 4px) 0 auto;
+  max-height: min(224px, 36vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border: 1px solid var(--tertiary);
+  border-radius: var(--radius);
+  background: var(--entry);
+  box-shadow: 0 6px 18px #0002;
+}
+.taxonomy-menu > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  border-radius: 5px;
+}
+.taxonomy-menu [role="option"] { cursor: pointer; }
+.taxonomy-menu :is([aria-selected="true"], [role="option"]:hover) { background: var(--code-bg); }
+.taxonomy-menu small, .taxonomy-menu [role="status"] { color: var(--secondary); white-space: nowrap; }

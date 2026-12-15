@@ -38,7 +38,7 @@ collections:
         widget: boolean
         default: true
         hint: "关闭草稿并保存后才会在博客展示。公开仓库中的草稿源码仍然公开。"
-      - { label: 标签, name: tags, widget: list, required: false }
-      - { label: 分类, name: categories, widget: list, required: false }
+      - { label: 标签, name: tags, widget: taxonomy, required: false, default: [] }
+      - { label: 分类, name: categories, widget: taxonomy, required: false, default: [] }
       - { label: 摘要, name: summary, widget: text, required: false }
       - { label: 正文, name: body, widget: markdown }
