@@ -6,7 +6,8 @@ locale: zh-CN
 defaultContentLanguage: zh-cn
 hasCJKLanguage: true
 
-paginate: 5
+pagination:
+  pagerSize: 5
 
 enableRobotsTXT: true
 buildDrafts: false
